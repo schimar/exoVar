@@ -1,0 +1,8 @@
+name: snakemake 
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - snakemake=8.20.5
+  - snakemake-wrapper-utils
+prefix: /opt/snakemake

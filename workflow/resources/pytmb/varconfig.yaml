@@ -1,0 +1,50 @@
+## Describe the fields
+## For definition, provide the expected key:values
+## Note that several keys/values can be defined
+##
+###############################################
+
+freq: 'AF'
+depth: 'DP'
+altDepth: 'AD'
+maxVaf: '1'
+
+# ---------------------------------------------------------
+  #variant_type:
+  #  include:
+  #    - SNV
+  #    - indel
+  #
+  #impact:
+  #  include:
+  #    - HIGH
+  #    - MODERATE
+  #  exclude:
+  #    - LOW
+  #    - MODIFIER
+  #
+  ## Regions to exclude (e.g., non-coding, problematic regions)
+  #region:
+  #  exclude:
+  #    - intergenic
+  #    - intronic
+  #    - UTR
+  #    - telomeric
+  #    - centromeric
+  #
+  ## PoN filtering to remove common germline or artifact variants
+  ## NOTE: this was already done in mutect2
+  #pon:
+  #  apply: false  # Set to true if you want additional PoN filtering
+  #  source: /path/to/your/PON.vcf
+  #
+  ## Frequency-based filtering
+  ##population_frequency:
+  ##  gnomAD:
+  ##    max_af: 0.001  # Exclude variants with allele frequency > 0.1% in gnomAD
+  #
+  ## Quality thresholds
+  #quality:
+  #  min_depth: 10       # Minimum read depth for variants
+  #  min_allele_fraction: 0.05  # Minimum allele fraction for inclusion
+

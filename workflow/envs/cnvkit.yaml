@@ -1,0 +1,9 @@
+name: cnvkit
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - cnvkit
+  - matplotlib
+  - python=3.9

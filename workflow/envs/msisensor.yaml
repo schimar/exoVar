@@ -1,0 +1,7 @@
+name: msisensor 
+channels:
+  - conda-forge
+  - bioconda
+  - anaconda
+dependencies:
+  - msisensor-pro

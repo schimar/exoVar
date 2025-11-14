@@ -1,0 +1,15 @@
+name: snpeff 
+channels:
+  - conda-forge
+  - bioconda
+  - anaconda
+dependencies:
+  #- python <=3.11
+  - snpeff==5.2
+  - snakemake-wrapper-utils==0.6.2
+  - bcftools==1.21
+    #- vcflib==1.0.10
+    #- htslib==1.21
+    #- parallel==20240922
+    #- bedtools==2.31.1
+    #- sed==4.8

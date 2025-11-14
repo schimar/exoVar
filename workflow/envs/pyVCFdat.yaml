@@ -1,0 +1,11 @@
+name: pytmb 
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - pandas
+  - cyvcf2
+  - numpy
+  - matplotlib
+  - seaborn

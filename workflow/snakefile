@@ -1,0 +1,107 @@
+from snakemake.utils import min_version
+
+##### set minimum snakemake version #####
+min_version("8.0.0")
+
+
+##### setup report #####
+configfile: "../config/config.yaml"
+
+
+report: "report/workflow.rst"
+
+
+##### setup singularity #####
+# not used in this instance
+
+# this container defines the underlying OS for each job when using the workflow
+# with --use-conda --use-singularity
+# container: "docker://continuumio/miniconda3"
+
+
+##### load rules #####
+
+
+include: "rules/common.smk"
+include: "rules/bcl2fastq.smk"
+include: "rules/ref.smk"
+include: "rules/trim.smk"
+include: "rules/qc.smk"
+include: "rules/map.smk"
+include: "rules/vars2.smk"
+#include: "rules/vars_mut2split.smk"
+#include: "rules/baseline.smk"		# NOTE: include this, for baseline prep rules to run
+include: "rules/tmb.smk"
+include: "rules/cnv.smk"
+include: "rules/msi.smk"
+include: "rules/hrd.smk"
+include: "rules/out.smk"
+######
+
+##### target rules #####
+
+
+rule all:
+    input:
+        "resources/genome.fa",
+        #"{runid}/results/qc/multiqc_report.html"
+        "resources/genome.gtf",
+        #expand("resources/intervals/{i:04d}-scattered.interval_list", i=range(config["mutect2scatter_count"]))
+        #multiext("resources/genome.fa", ".amb", ".ann", ".pac", ".fai"),	#".bwt", ".sa", 
+        #expand("{runid}/results/msisensor/ref/GRCh38.msisensor.scan.list", runid= runid),
+        #directory("resources/star_genome"),
+        #expand("resources/{bed}_file_UMI_demo_data_hg38.interval_list", bed= ['target', 'probe']),
+        ## bcl_convert
+        #expand("{runid}/results/bcl2fq/Logs/FastqComplete.txt", runid= runid),
+        # bcl2fq
+        #expand("{runid}/results/bcl2fq/Reports/html/tree.html", runid= runid),
+        #expand("{runid}/results/bcl2fq/cat/{sample}_{read}.fq.gz", runid= runid, sample= idkeys, read= ['R1', 'R2']),    
+        #expand("{runid}/results/bbmerge/{sample}.fq.gz", runid= runid, sample= idkeys),
+        ##
+        ## qc
+        ##expand("{runid}/results/qc/bbmerge/fastqc/{sample}.html", runid= runid, sample= idkeys),
+        #expand("{runid}/results/qc/fastqc_multiqc_report.html", runid= runid),
+        #expand("{runid}/results/qc/bedtools/{sample}/bcov.tsv", runid= runid, sample= idkeys),
+        #expand("{runid}/results/qc/bedtools/{sample}/bcov.hist.png", runid= runid, sample= idkeys),
+        # clumpify duplicates 
+        #expand("{runid}/results/qc/clumpify/opt/{sample}.clump.stats.txt", runid= runid, sample= idkeys),
+        #expand("{runid}/results/qc/clumpify/pcr/{sample}.clump.stats.txt", runid= runid, sample= idkeys),
+        # -------------------------------------------------------------------------
+        # baseline prep
+        #expand("{runid}/results/msisensor/GRCh38.baseline.tsv", runid= runid),
+        #"resources/cnvkit/ref.cnn", 
+        # -------------------------------------------------------------------------
+        #expand("{runid}/results/reads/bwa_mem2/dedupe/{sample}_dedupe.bam", runid= runid, sample= idkeys),
+        # msisensor tumor samples 
+        #expand("{runid}/results/msisensor/{sample}.GRCh38.msisensor-pro", runid= runid, sample= idkeys),
+        #expand("{runid}/results/msisensor/msi.GRCh38.merge.tsv", runid= runid, sample= idkeys),
+        
+        ### cnvkit 
+        ###expand("{runid}/results/cnv/{sample}/{sample}.cnr", runid= runid, sample= idkeys),
+        ###expand("{runid}/results/cnv/{sample}/{sample}.diagram.pdf", runid= runid, sample= idkeys),
+        ###expand("{runid}/results/reads/bwa_mem2/{sample}.fs.txt", runid= runid, sample= idkeys),
+        ####expand("{runid}/results/deepvariant/{sample}.vcf.gz", runid= runid, sample= idkeys),
+
+        ##### for gatk orientationBias filter
+        expand("{runid}/results/mutect2/{sample}/merged/{sample}_merged.stats", runid= runid, sample= idkeys),
+        expand("{runid}/results/mutect2/{sample}/filtered/{sample}_filtered.vcf.gz", runid= runid, sample= idkeys),
+
+        #expand("{runid}/results/qc/seqArtifactMetrics/{sample}/artifact_metrics.pre_adapter_detail_metrics", runid= runid, sample= idkeys),
+
+        ##### annotated vars 
+        ##expand("{runid}/results/mutect2/{sample}/merged/{sample}_merged.vcf.gz", runid= runid, sample= idkeys),
+        expand("{runid}/results/mutect2/{sample}/inbed/{sample}_inbed.vcf.gz", runid= runid, sample= idkeys),
+        
+        ##### TMB scores
+        #expand("{runid}/results/tmb/{sample}/{vartype}/tmb.txt", runid= runid, vartype= ['syn', 'nonsyn'], sample= idkeys),
+        expand("{runid}/results/tmb/cat_tmb.tsv", runid= runid),
+        expand("{runid}/results/tmb/{sample}/nonsyn/tmb.txt", runid= runid, sample= idkeys),
+        expand("{runid}/results/qc/vcf_stats.tsv", runid= runid),
+        #expand("{runid}/results/qc/artifactStats_tmb.tsv", runid= runid),
+                ##expand("{runid}/results/tmb/{sample}/effGenomeSize.txt", runid= runid, sample= idkeys),
+        #
+        ##### HRD 
+        #expand("{runid}/results/hrd/{sample}.txt", runid= runid, sample= idkeys),
+        #
+        ##### combined results
+        ##expand("{runid}/results/tumor_metrics.tsv", runid= runid),

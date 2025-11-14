@@ -1,0 +1,9 @@
+name: msisensor-pro
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - msisensor-pro
+  - samtools
+
